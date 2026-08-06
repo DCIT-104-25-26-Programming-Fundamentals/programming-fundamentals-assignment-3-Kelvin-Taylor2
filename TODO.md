@@ -1,9 +1,10 @@
-# Assignment 7 — Console-Based To-Do List Application
+# Assignment 8 — Student Record Management System
 
 ## Steps
-- [x] Implement `addTask()` function
-- [x] Implement `viewTasks()` function
-- [x] Implement `deleteTask()` function
+- [x] Implement `addStudent()` function
+- [x] Implement `displayAllStudents()` function
+- [x] Implement `calculateAverage()` function
+- [x] Add `showMenu()` helper
 - [x] Add `main()` menu loop and invoke it
-- [x] Test the program with `node assignment_07_todo_list.js`
-- [ ] Commit and push to the `main` branch
+- [x] Test the program with `node assignment_08_student_records.js`
+- [x] Commit and push to the `main` branch

@@ -84,4 +84,147 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const readlineSync = require('readline-sync');
 
+// -----------------------------------------------------------------------------
+// The array that stores all the student records.
+// -----------------------------------------------------------------------------
+let students = [];
+
+// -----------------------------------------------------------------------------
+// Feature 1 — Add a Student
+// - Asks the user to enter the student's name and ID.
+// - Asks how many scores to enter, then collects each score one by one.
+// - Saves the student object and confirms it was added.
+// -----------------------------------------------------------------------------
+function addStudent() {
+    const name = readlineSync.question('Student name: ');
+    const id = readlineSync.questionInt('Student ID: ');
+
+    const numScores = readlineSync.questionInt('How many scores? ');
+    const scores = [];
+    for (let i = 0; i < numScores; i++) {
+        const score = readlineSync.questionInt('Enter score ' + (i + 1) + ': ');
+        scores.push(score);
+    }
+
+    students.push({ name, id, scores });
+    console.log('Student "' + name + '" added successfully.');
+}
+
+// -----------------------------------------------------------------------------
+// Feature 2 — Display All Students
+// - Prints a formatted table showing every student's Name, ID, individual
+//   scores, and their average score.
+// - If no students have been added yet, prints a message saying so.
+// -----------------------------------------------------------------------------
+function displayAllStudents() {
+    if (students.length === 0) {
+        console.log('No students have been added yet.');
+        return;
+    }
+
+    console.log('Name'.padEnd(20) + 'ID'.padEnd(12) + 'Scores' + '    Average');
+    console.log('----------------------------------------------------------------');
+
+    for (let i = 0; i < students.length; i++) {
+        const student = students[i];
+        const avg = averageScore(student.scores);
+        console.log(
+            student.name.padEnd(20) +
+            student.id.toString().padEnd(12) +
+            JSON.stringify(student.scores).padEnd(18) +
+            avg.toFixed(2)
+        );
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Helper — Calculate the average of a scores array
+// - Returns the average as a number (0 if the array is empty).
+// -----------------------------------------------------------------------------
+function averageScore(scores) {
+    if (scores.length === 0) {
+        return 0;
+    }
+    let sum = 0;
+    for (let i = 0; i < scores.length; i++) {
+        sum += scores[i];
+    }
+    return sum / scores.length;
+}
+
+// -----------------------------------------------------------------------------
+// Feature 3 — Calculate Average Score for a Specific Student
+// - Asks the user to enter a student ID.
+// - Finds the student and prints their average score.
+// - If the ID is not found, prints an error message.
+// -----------------------------------------------------------------------------
+function calculateAverage() {
+    const id = readlineSync.questionInt('Enter student ID: ');
+
+    let found = null;
+    for (let i = 0; i < students.length; i++) {
+        if (students[i].id === id) {
+            found = students[i];
+            break;
+        }
+    }
+
+    if (found === null) {
+        console.log('Error: No student found with ID ' + id + '.');
+        return;
+    }
+
+    const avg = averageScore(found.scores);
+    console.log(found.name + "'s average score: " + avg.toFixed(2));
+}
+
+// -----------------------------------------------------------------------------
+// Menu display helper
+// - Prints the menu and returns the user's choice.
+// -----------------------------------------------------------------------------
+function showMenu() {
+    console.log('================================');
+    console.log('   STUDENT RECORD SYSTEM MENU');
+    console.log('================================');
+    console.log('1. Add student');
+    console.log('2. Display all students');
+    console.log('3. Calculate average score');
+    console.log('4. Quit');
+    return readlineSync.questionInt('Enter your choice (1-4): ');
+}
+
+// -----------------------------------------------------------------------------
+// main — runs the menu loop until the user chooses to quit
+// -----------------------------------------------------------------------------
+function main() {
+    let choice = 0;
+
+    do {
+        choice = showMenu();
+
+        switch (choice) {
+            case 1:
+                addStudent();
+                break;
+            case 2:
+                displayAllStudents();
+                break;
+            case 3:
+                calculateAverage();
+                break;
+            case 4:
+                console.log('Goodbye!');
+                break;
+            default:
+                console.log('Error: Invalid choice. Please enter a number between 1 and 4.');
+        }
+
+        console.log(''); // blank line for readability between menu iterations
+
+    } while (choice !== 4);
+}
+
+// Run the program
+main();
