@@ -5,4 +5,4 @@
 - [x] Implement Part B: `printTablesUpToN()` function
 - [x] Add `main()` runner and invoke it
 - [x] Test the program with `node assignment_06_multiplication_table.js`
-- [ ] Commit and push to the `main` branch
+- [x] Commit and push to the `main` branch
