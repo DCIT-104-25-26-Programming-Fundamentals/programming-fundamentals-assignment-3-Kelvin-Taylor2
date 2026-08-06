@@ -69,9 +69,151 @@
 // - Handle invalid menu choices gracefully.
 //
 
-//
 // =============================================================================
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const readlineSync = require('readline-sync');
 
+// -----------------------------------------------------------------------------
+// Arithmetic operation functions
+// - Each operation is written as its own function, as required.
+// -----------------------------------------------------------------------------
+
+// 1. Addition ( + )
+function add(a, b) {
+    return a + b;
+}
+
+// 2. Subtraction ( - )
+function subtract(a, b) {
+    return a - b;
+}
+
+// 3. Multiplication ( * )
+function multiply(a, b) {
+    return a * b;
+}
+
+// 4. Division ( / )
+// - Returns null if b is zero, so the caller can show a clear error message.
+function divide(a, b) {
+    if (b === 0) {
+        return null;
+    }
+    return a / b;
+}
+
+// 5. Modulus ( % ) — remainder
+function modulus(a, b) {
+    return a % b;
+}
+
+// 6. Exponentiation ( ** )
+function exponent(a, b) {
+    return a ** b;
+}
+
+// -----------------------------------------------------------------------------
+// Get a number from the user (handles decimals too)
+// -----------------------------------------------------------------------------
+function getNumber(prompt) {
+    return readlineSync.questionFloat(prompt);
+}
+
+// -----------------------------------------------------------------------------
+// Display the menu and return the user's choice
+// -----------------------------------------------------------------------------
+function showMenu() {
+    console.log('============================');
+    console.log('     SIMPLE CALCULATOR');
+    console.log('============================');
+    console.log('1. Addition');
+    console.log('2. Subtraction');
+    console.log('3. Multiplication');
+    console.log('4. Division');
+    console.log('5. Modulus');
+    console.log('6. Exponentiation');
+    console.log('7. Quit');
+    return readlineSync.questionInt('Select an operation (1-7): ');
+}
+
+// -----------------------------------------------------------------------------
+// Perform the selected operation
+// - Reads the two numbers, runs the matching function, and prints the result.
+// -----------------------------------------------------------------------------
+function performOperation(choice) {
+    const a = getNumber('Enter first number : ');
+    const b = getNumber('Enter second number: ');
+
+    let result;
+    let symbol;
+
+    switch (choice) {
+        case 1:
+            result = add(a, b);
+            symbol = '+';
+            break;
+        case 2:
+            result = subtract(a, b);
+            symbol = '-';
+            break;
+        case 3:
+            result = multiply(a, b);
+            symbol = '*';
+            break;
+        case 4:
+            result = divide(a, b);
+            symbol = '/';
+            break;
+        case 5:
+            result = modulus(a, b);
+            symbol = '%';
+            break;
+        case 6:
+            result = exponent(a, b);
+            symbol = '**';
+            break;
+    }
+
+    // Handle the division-by-zero case for operation 4.
+    if (choice === 4 && result === null) {
+        console.log('Error: Cannot divide by zero.');
+        return;
+    }
+
+    console.log('Result: ' + a + ' ' + symbol + ' ' + b + ' = ' + result.toFixed(2));
+}
+
+// -----------------------------------------------------------------------------
+// main — runs the menu loop until the user chooses to quit
+// -----------------------------------------------------------------------------
+function main() {
+    let choice = 0;
+
+    do {
+        choice = showMenu();
+
+        switch (choice) {
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+                performOperation(choice);
+                break;
+            case 7:
+                console.log('Goodbye!');
+                break;
+            default:
+                console.log('Error: Invalid choice. Please enter a number between 1 and 7.');
+        }
+
+        console.log(''); // blank line for readability between menu iterations
+
+    } while (choice !== 7);
+}
+
+// Run the program
+main();

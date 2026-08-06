@@ -1,10 +1,9 @@
-# Assignment 8 — Student Record Management System
+# Assignment 9 — Console-Based Simple Calculator
 
-## Steps
-- [x] Implement `addStudent()` function
-- [x] Implement `displayAllStudents()` function
-- [x] Implement `calculateAverage()` function
-- [x] Add `showMenu()` helper
-- [x] Add `main()` menu loop and invoke it
-- [x] Test the program with `node assignment_08_student_records.js`
-- [x] Commit and push to the `main` branch
+Progress tracking for this task.
+
+- [x] Explore repo and understand code style
+- [x] Get plan approved
+- [x] Implement calculator in assignment_09_simple_calculator.js
+- [x] Test program (all operations, division by zero, invalid input)
+- [ ] Commit and push to main branch
