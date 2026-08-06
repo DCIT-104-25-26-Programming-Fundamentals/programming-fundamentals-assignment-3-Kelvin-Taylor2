@@ -42,4 +42,33 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const readlineSync = require('readline-sync');
+
+// Function to check if a number is prime
+function isPrime(n) {
+    // Numbers less than 2 are not prime
+    if (n < 2) {
+        return false;
+    }
+    // Check divisors from 2 to sqrt(n)
+    for (let i = 2; i * i <= n; i++) {
+        if (n % i === 0) {
+            return false; // Divisible by a number other than 1 and itself
+        }
+    }
+    return true; // No divisors found, it's prime
+}
+
+function main() {
+    const num = readlineSync.questionInt('Enter a number: ');
+
+    if (isPrime(num)) {
+        console.log(num + ' is a prime number.');
+    } else {
+        console.log(num + ' is NOT a prime number.');
+    }
+}
+
+main();
+
 
