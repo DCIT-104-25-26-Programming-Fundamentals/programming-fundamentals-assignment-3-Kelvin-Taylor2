@@ -81,4 +81,116 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const readlineSync = require('readline-sync');
 
+// -----------------------------------------------------------------------------
+// The array that stores all the tasks.
+// -----------------------------------------------------------------------------
+let tasks = [];
+
+// -----------------------------------------------------------------------------
+// Feature 1 — Add a Task
+// - Prompts the user to type a task description.
+// - Adds it to the array and confirms it was added.
+// -----------------------------------------------------------------------------
+function addTask() {
+    const task = readlineSync.question('Enter task: ');
+    tasks.push(task);
+    console.log('Task added: "' + task + '"');
+}
+
+// -----------------------------------------------------------------------------
+// Feature 2 — View All Tasks
+// - Displays all tasks currently in the array, numbered from 1.
+// - If the array is empty, prints a friendly message saying so.
+// -----------------------------------------------------------------------------
+function viewTasks() {
+    console.log('Your Tasks:');
+    if (tasks.length === 0) {
+        console.log('No tasks yet. Add one to get started!');
+        return;
+    }
+    for (let i = 0; i < tasks.length; i++) {
+        console.log((i + 1) + '. ' + tasks[i]);
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Feature 3 — Delete a Task
+// - Shows the list of tasks with their numbers.
+// - Asks the user which task number they want to remove.
+// - Removes the task and confirms the deletion.
+// - If the task number is invalid, prints an error message.
+// -----------------------------------------------------------------------------
+function deleteTask() {
+    // Nothing to delete if the list is empty
+    if (tasks.length === 0) {
+        console.log('No tasks to delete.');
+        return;
+    }
+
+    // Show the list so the user knows the available numbers
+    viewTasks();
+
+    const num = readlineSync.questionInt('Enter task number to delete: ');
+
+    // Validate the number: must be between 1 and tasks.length
+    if (num < 1 || num > tasks.length) {
+        console.log('Error: Invalid task number.');
+        return;
+    }
+
+    // The index is num - 1 because the list is numbered from 1
+    const removed = tasks[num - 1];
+    tasks.splice(num - 1, 1); // remove the item at that index
+    console.log('Task "' + removed + '" has been removed.');
+}
+
+// -----------------------------------------------------------------------------
+// Menu display helper
+// - Prints the menu and returns the user's choice.
+// -----------------------------------------------------------------------------
+function showMenu() {
+    console.log('============================');
+    console.log('     TO-DO LIST MENU');
+    console.log('============================');
+    console.log('1. Add task');
+    console.log('2. View tasks');
+    console.log('3. Delete task');
+    console.log('4. Quit');
+    return readlineSync.questionInt('Enter your choice (1-4): ');
+}
+
+// -----------------------------------------------------------------------------
+// main — runs the menu loop until the user chooses to quit
+// -----------------------------------------------------------------------------
+function main() {
+    let choice = 0;
+
+    do {
+        choice = showMenu();
+
+        switch (choice) {
+            case 1:
+                addTask();
+                break;
+            case 2:
+                viewTasks();
+                break;
+            case 3:
+                deleteTask();
+                break;
+            case 4:
+                console.log('Goodbye!');
+                break;
+            default:
+                console.log('Error: Invalid choice. Please enter a number between 1 and 4.');
+        }
+
+        console.log(''); // blank line for readability between menu iterations
+
+    } while (choice !== 4);
+}
+
+// Run the program
+main();
